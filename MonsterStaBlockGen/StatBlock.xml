@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<characters version="1.0">
+	<character monster="yes|no" name="Name" cr="##" race="Race" class="class/level" align="XX" size="X" type="Type" subtype="Subtype" init="##" listen="##" spot="##" hp="##" hd="##" sr="##" speed="speeds" space="##" reach="##">
+		<abilityScores>
+			<str value="10" enabled="true" />
+			<dex value="10" enabled="true" />
+			<con value="10" enabled="true" />
+			<int value="10" enabled="true" />
+			<wis value="10" enabled="true" />
+			<cha value="10" enabled="true" />
+		</abilityScores>
+		<saves fort="##" ref="##" will="##" />
+		<senses>
+			<sense quality="XXXX" magical="yes|no" />
+		</senses>
+		<auras>
+			<aura quality="XXXX" description="XXXXX" magical="yes|no" />
+		</auras>
+		<languages>
+			<language name="XXXX" magical="yes|no" />
+		</languages>
+		<ac total="##" touch="##" flatfoot="##">
+			<modifiers>
+				<modifier description="modifier" />
+			</modifiers>
+		</ac>
+		<dr>
+			<item type="DR type" amount="##" />
+		</dr>
+		<damage>
+			<quality description="description" />
+		</damage>
+		<immune>
+			<item type="type" quality="quality" />
+		</immune>
+		<weakness>
+			<item description="description" />
+		</weakness>
+		<attacks baseAttack="##" grapple="##">
+			<routine>
+				<attack type="melee|ranged" weapon="weapon" damage="damage" crit="x2|x3|19-20/x2|18-20x2" />
+			</routine>
+		</attacks>
+		<attackOptions>
+			<option description="description"/>
+		</attackOptions>
+		<specialActions>
+			<action description="description" />
+		</specialActions>
+		<spellcasting>
+			<castingClass name="className" casterLevel="##" pen="##" fail="##" prepares="yes|no" >
+				<spells level="#" spellsPerDay="#">
+					<spell name="spellName" attack="##" dc="##" domain="yes|no" cl="##" />
+				</spells>
+				<domains deity="deity">
+					<domain name="domain" description="description" />
+				</domains>
+			</castingClass>
+		</spellcasting>
+		<spellLike>
+			<frequency id="At will">
+				<ability name="ability" attack="##" dc="##" />
+			</frequency>
+		</spellLike>
+		<spellbook>
+			<level id="#">
+				<spell name="####"/>
+			</level>
+		</spellbook>
+		<specialQualities>
+			<quality description="quality" />
+		</specialQualities>
+		<feats>
+			<feat description="feat" />
+		</feats>
+		<skills>
+			<skill name="skill" total="##" />
+		</skills>
+		<possessions>
+			<item name="item" combat="yes|no" magic="yes|no" />
+		</possessions>
+		<abilityDescriptions>
+			<ability name="name" type="type">
+				Description.
+			</ability>
+		</abilityDescriptions>
+	</character>
+</characters>

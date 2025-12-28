@@ -1,0 +1,138 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<configuration>
+	<alignments>
+		<alignment>LG</alignment>
+		<alignment>LN</alignment>
+		<alignment>LE</alignment>
+		<alignment>NG</alignment>
+		<alignment>N</alignment>
+		<alignment>NE</alignment>
+		<alignment>CG</alignment>
+		<alignment>CN</alignment>
+		<alignment>CE</alignment>
+	</alignments>
+	<sizes>
+		<size>Fine</size>
+		<size>Diminutive+</size>
+		<size>Tiny</size>
+		<size>Small</size>
+		<size>Medium</size>
+		<size>Large</size>
+		<size>Huge</size>
+		<size>Gargantuan</size>
+		<size>Colossal</size>
+	</sizes>
+	<types>
+		<type>Abberation</type>
+		<type>Animal</type>
+		<type>Construct</type>
+		<type>Dragon</type>
+		<type>Elemental</type>
+		<type>Fey</type>
+		<type>Giant</type>
+		<type>Humanoid</type>
+		<type>Magical Beast</type>
+		<type>Monstrous Humanoid</type>
+		<type>Ooze</type>
+		<type>Outsider</type>
+		<type>Plant</type>
+		<type>Undead</type>
+		<type>Vermin</type>
+	</types>
+	<subtypes>
+		<subtype>Air</subtype>
+		<subtype>Aquatic</subtype>
+		<subtype>Chaotic</subtype>
+		<subtype>Cold</subtype>
+		<subtype>Earth</subtype>
+		<subtype>Evil</subtype>
+		<subtype>Fire</subtype>
+		<subtype>Goblinoid</subtype>
+		<subtype>Good</subtype>
+		<subtype>Incorporeal</subtype>
+		<subtype>Lawful</subtype>
+		<subtype>Native</subtype>
+		<subtype>Reptilian</subtype>
+		<subtype>Shapechanger</subtype>
+		<subtype>Water</subtype>
+	</subtypes>
+	<conditionalAC>
+		<modifier>uncanny dodge</modifier>
+		<modifier>improved uncanny dodge</modifier>
+		<modifer>Two Weapon Defense</modifer>
+		<modifer>Dodge</modifer>
+		<modifer>Mobility</modifer>
+	</conditionalAC>
+	<senses>
+		<sense>darkvision</sense>
+		<sense>low-light vision</sense>
+		<sense>scent</sense>
+		<sense>tremorsense</sense>
+		<sense>blindsense</sense>
+		<sense>blindsight</sense>		
+	</senses>
+	<languages>
+		<language>Abyssal</language>
+		<language>Aquan</language>
+		<language>Auran</language>
+		<language>Celestial</language>
+		<language>Common</language>
+		<language>Draconic</language>
+		<language>Drudic</language>
+		<language>Dwarven</language>
+		<language>Elven</language>
+		<language>Giant</language>
+		<language>Gnome</language>
+		<language>Goblin</language>
+		<language>Gnoll</language>
+		<language>Halfling</language>
+		<language>Ignan</language>
+		<language>Infernal</language>
+		<language>Orc</language>
+		<language>Sylvan</language>
+		<language>Terran</language>
+		<language>Undercommon</language>
+	</languages>
+	<energyTypes>
+		<energyType>acid</energyType>
+		<energyType>cold</energyType>
+		<energyType>electricity</energyType>
+		<energyType>fire</energyType>
+		<energyType>sonic</energyType>
+	</energyTypes>
+	<tooltips>
+		<tooltip id="senses">
+			This entry indicates whether the character has darkvision, low-light vision, scent, tremorsense, blind-sense, blindsight, or some other sensory special quality.
+		</tooltip>
+		<tooltip id="aura">
+			This entry indicates whether the character has a special quality that takes effect anytime another creature comes within a certain distance for it. Such abilities such as a blackguard's aura of despair or a devil's fear aura are detailed here.
+		</tooltip>
+		<tooltip id="language">
+			This entry gives the languages the character can speaks or understands, as well as any special abilities relating to communication (such as telepathy or tongues) that it possesses.
+		</tooltip>
+		<tooltip id="ac">
+			This entry indicates whether the character has any abilities that modify its Armor Class under specific circumstances (such as the Mobility feat or uncanny dodge).
+		</tooltip>
+		<tooltip id="dr">
+			This entry indicates whether the character has damage reduction against specific types of attacks.
+		</tooltip>
+		<tooltip id="damage">
+			This entry indicates whether the character has fast healing, regeneration, or some other ability that affects the amount of damage it takes or the rate at which it regains hit points.
+		</tooltip>
+		<tooltip id="immunity">
+			This entry indicates whether the character has any immunities or resistances to specific types of energy as well as specific immunities or resistances (such as poison or sleep effects).
+		</tooltip>
+		<tooltip id="weakness">
+			This entry indicates whether the character has any weaknesses or vulnerabilities, such as light sensitivity or vulnerability to a type of energy.
+		</tooltip>
+		<tooltip id="atkOptions">
+			This entry indicates whether the character has any special abilities the character can employ to modify its normal attack. Such abilities might include feats such as Power Attack or Combat Expertise, or special abilities such as smite evil or trip.
+		</tooltip>
+		<tooltip id="specialActions">
+			This entry indicates whether the character has any special attacks that the creature can use on its turn in place of making attacks.
+		</tooltip>
+		<tooltip id="specialQuality">
+			This entry indicates whether the character has any special any special qualities that were not indicated elsewhere.
+		</tooltip>
+	</tooltips>
+</configuration>

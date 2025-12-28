@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>NPC Stat Block</title>
+<style type="text/css">
+.nameBlock {
+    font-family: ScalaSans Caps;
+    font-size: 16pt;
+    font-weight: bold;
+    text-align: left;
+    float: left;
+    display: inline-block;
+    width: 50%;
+}
+.crBlock {
+    font-family: ScalaSans Caps;
+    font-size: 16pt;
+    font-weight: bold;
+    text-align: right;
+    float: left;
+    display: inline-block;
+    width: 50%;
+}
+body {
+    font-family: Scala Sans Offc;
+    font-size: 12pt;
+}
+ul{
+    list-style-type: none;
+    margin: 0px;
+}
+.indent{
+    margin-left: 1em;
+}
+
+</style>
+</head>
+
+<body>
+    <div class="nameBlock">[Name]</div><div class="crBlock">CR [CR]</div>
+    [raceClassLevel][AL] [size] [type]<br />
+    <b>Init</b> [init]; [senses]Listen [listen], Spot [spot]<br />
+    [aura]<b>Languages </b>[languages]
+    <hr />
+    <b>AC</b> [AC], touch [touch], flat-foot [flatFoot][acModifers]<br />
+    <b>hp</b> [hp] ([hd]HD)[damageQuality][immune][resist]
+    <b>Fort</b> [fort], <b>Ref</b> [ref], <b>Will</b> [will]<br />
+    [weakness]<hr />
+    <b>Speed</b> [speed]<br />
+    [attacks]
+    <b>Space</b> [space]; <b>Reach</b> [reach]<br />
+    <b>Base Atk</b> [baseAtk]; <b>Grp</b> [grp]<br />
+    [attackOptions][specialActions][combatGear][spells][SA]
+    <hr />
+    <b>Abilities</b> Str [str], Dex [dex], Con [con], Int [int], Wis [wis], Cha [cha]<br />
+    [SQ]<b>Feats</b> [feats]<br />
+    <b>Skills</b> [skills]<br />
+    [possessions][spellbook]
+</body>
+</html>
