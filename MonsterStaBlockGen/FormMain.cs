@@ -2814,7 +2814,7 @@ namespace MonsterStatBlockGen
 
         private void PasteCharacter()
         {
-            if(copiedCharacter == null)
+            if (copiedCharacter == null)
                 return;
 
             Character character = new Character(copiedCharacter);
@@ -2822,7 +2822,7 @@ namespace MonsterStatBlockGen
             string name = character.Name + " - Copy";
             int index = 1;
 
-            while(characters.Where(c => c.Name == name).Any())
+            while (characters.Where(c => c.Name == name).Any())
             {
                 name = $"{character.Name} - Copy {index++}";
             }
@@ -2837,7 +2837,7 @@ namespace MonsterStatBlockGen
                 Tag = character
             };
 
-            if(character.IsMonster)
+            if (character.IsMonster)
             {
                 item.Group = listViewCharacters.Groups[1];
                 item.ImageKey = "Monster";
@@ -4333,6 +4333,21 @@ namespace MonsterStatBlockGen
         private void pasteToolStripMenuItem_Click(object sender, EventArgs e)
         {
             PasteCharacter();
+        }
+
+        private void removeToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            RemoveCharacter();
+        }
+
+        private void viewToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            GenerateStatBlock();
+        }
+
+        private void addCharacterToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            AddCharacter();
         }
     }
 }

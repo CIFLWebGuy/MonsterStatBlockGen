@@ -267,6 +267,7 @@
             Column11 = new DataGridViewTextBoxColumn();
             labelNoSelection = new Label();
             toolTip = new ToolTip(components);
+            addCharacterToolStripMenuItem = new ToolStripMenuItem();
             toolStrip.SuspendLayout();
             contextMenuList.SuspendLayout();
             tabControlStats.SuspendLayout();
@@ -478,47 +479,49 @@
             // 
             // contextMenuList
             // 
-            contextMenuList.Items.AddRange(new ToolStripItem[] { copyToolStripMenuItem, pasteToolStripMenuItem, toolStripMenuSeperator1, removeToolStripMenuItem, toolStripMenuSeparator2, viewToolStripMenuItem });
+            contextMenuList.Items.AddRange(new ToolStripItem[] { copyToolStripMenuItem, pasteToolStripMenuItem, toolStripMenuSeperator1, addCharacterToolStripMenuItem, removeToolStripMenuItem, toolStripMenuSeparator2, viewToolStripMenuItem });
             contextMenuList.Name = "contextMenuStrip1";
-            contextMenuList.Size = new Size(181, 126);
+            contextMenuList.Size = new Size(194, 148);
             contextMenuList.Opening += contextMenuList_Opening;
             // 
             // copyToolStripMenuItem
             // 
             copyToolStripMenuItem.Name = "copyToolStripMenuItem";
-            copyToolStripMenuItem.Size = new Size(180, 22);
+            copyToolStripMenuItem.Size = new Size(193, 22);
             copyToolStripMenuItem.Text = "Copy";
             copyToolStripMenuItem.Click += copyToolStripMenuItem_Click;
             // 
             // pasteToolStripMenuItem
             // 
             pasteToolStripMenuItem.Name = "pasteToolStripMenuItem";
-            pasteToolStripMenuItem.Size = new Size(180, 22);
+            pasteToolStripMenuItem.Size = new Size(193, 22);
             pasteToolStripMenuItem.Text = "Paste";
             pasteToolStripMenuItem.Click += pasteToolStripMenuItem_Click;
             // 
             // toolStripMenuSeperator1
             // 
             toolStripMenuSeperator1.Name = "toolStripMenuSeperator1";
-            toolStripMenuSeperator1.Size = new Size(177, 6);
+            toolStripMenuSeperator1.Size = new Size(190, 6);
             // 
             // removeToolStripMenuItem
             // 
             removeToolStripMenuItem.Name = "removeToolStripMenuItem";
-            removeToolStripMenuItem.Size = new Size(180, 22);
+            removeToolStripMenuItem.Size = new Size(193, 22);
             removeToolStripMenuItem.Text = "Remove";
+            removeToolStripMenuItem.Click += removeToolStripMenuItem_Click;
             // 
             // toolStripMenuSeparator2
             // 
             toolStripMenuSeparator2.Name = "toolStripMenuSeparator2";
-            toolStripMenuSeparator2.Size = new Size(177, 6);
+            toolStripMenuSeparator2.Size = new Size(190, 6);
             // 
             // viewToolStripMenuItem
             // 
             viewToolStripMenuItem.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             viewToolStripMenuItem.Name = "viewToolStripMenuItem";
-            viewToolStripMenuItem.Size = new Size(180, 22);
-            viewToolStripMenuItem.Text = "View...";
+            viewToolStripMenuItem.Size = new Size(193, 22);
+            viewToolStripMenuItem.Text = "Generate stat block...";
+            viewToolStripMenuItem.Click += viewToolStripMenuItem_Click;
             // 
             // tabControlStats
             // 
@@ -2676,6 +2679,13 @@
             // 
             toolTip.Popup += toolTip_Popup;
             // 
+            // addCharacterToolStripMenuItem
+            // 
+            addCharacterToolStripMenuItem.Name = "addCharacterToolStripMenuItem";
+            addCharacterToolStripMenuItem.Size = new Size(193, 22);
+            addCharacterToolStripMenuItem.Text = "Add character";
+            addCharacterToolStripMenuItem.Click += addCharacterToolStripMenuItem_Click;
+            // 
             // FormMain
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -3014,5 +3024,6 @@
         private ToolStripMenuItem removeToolStripMenuItem;
         private ToolStripSeparator toolStripMenuSeparator2;
         private ToolStripMenuItem viewToolStripMenuItem;
+        private ToolStripMenuItem addCharacterToolStripMenuItem;
     }
 }
