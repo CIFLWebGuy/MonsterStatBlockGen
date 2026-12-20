@@ -35,5 +35,22 @@
         {
             slots = new List<SpellSlot>();
         }
+
+        /// <summary>
+        /// Initalizes an instance of the <see cref="SpellLevel" /> class by cloning the specified object.
+        /// </summary>
+        /// <param name="clone">The object being cloned.</param>
+        public SpellLevel(SpellLevel clone)
+        {
+            Level = clone.Level;
+            SpellsPerDay = clone.SpellsPerDay;
+
+            slots = new List<SpellSlot>();
+
+            foreach(SpellSlot slot in clone.slots)
+            {
+                slots.Add(new SpellSlot(slot));
+            }
+        }
     }
 }

@@ -29,5 +29,16 @@
             Type = "";
             Description = "";
         }
+
+        /// <summary>
+        /// Initalizes an instance of the <see cref="AbilityDefinition" /> class by cloning the specified object.
+        /// </summary>
+        /// <param name="clone">The object being cloned.</param>
+        public AbilityDefinition(AbilityDefinition clone)
+        {
+            Name = clone.Name;
+            Type = clone.Type;
+            Description = clone.Description;
+        }
     }
 }

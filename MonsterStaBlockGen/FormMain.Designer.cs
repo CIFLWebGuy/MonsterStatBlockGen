@@ -48,6 +48,13 @@
             listImages = new ImageList(components);
             listViewCharacters = new ListView();
             columnHeader1 = new ColumnHeader();
+            contextMenuList = new ContextMenuStrip(components);
+            copyToolStripMenuItem = new ToolStripMenuItem();
+            pasteToolStripMenuItem = new ToolStripMenuItem();
+            toolStripMenuSeperator1 = new ToolStripSeparator();
+            removeToolStripMenuItem = new ToolStripMenuItem();
+            toolStripMenuSeparator2 = new ToolStripSeparator();
+            viewToolStripMenuItem = new ToolStripMenuItem();
             tabControlStats = new TabControl();
             tabPageId = new TabPage();
             pictureBoxInfoLanguage = new PictureBox();
@@ -261,6 +268,7 @@
             labelNoSelection = new Label();
             toolTip = new ToolTip(components);
             toolStrip.SuspendLayout();
+            contextMenuList.SuspendLayout();
             tabControlStats.SuspendLayout();
             tabPageId.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBoxInfoLanguage).BeginInit();
@@ -443,6 +451,7 @@
             // listViewCharacters
             // 
             listViewCharacters.Columns.AddRange(new ColumnHeader[] { columnHeader1 });
+            listViewCharacters.ContextMenuStrip = contextMenuList;
             listViewCharacters.Dock = DockStyle.Left;
             listViewGroup1.Header = "NPCs";
             listViewGroup1.Name = "listViewGroupNpc";
@@ -460,11 +469,56 @@
             listViewCharacters.UseCompatibleStateImageBehavior = false;
             listViewCharacters.View = View.Details;
             listViewCharacters.SelectedIndexChanged += listViewCharacters_SelectedIndexChanged;
+            listViewCharacters.DoubleClick += listViewCharacters_DoubleClick;
             // 
             // columnHeader1
             // 
             columnHeader1.Text = "Name";
             columnHeader1.Width = 200;
+            // 
+            // contextMenuList
+            // 
+            contextMenuList.Items.AddRange(new ToolStripItem[] { copyToolStripMenuItem, pasteToolStripMenuItem, toolStripMenuSeperator1, removeToolStripMenuItem, toolStripMenuSeparator2, viewToolStripMenuItem });
+            contextMenuList.Name = "contextMenuStrip1";
+            contextMenuList.Size = new Size(181, 126);
+            contextMenuList.Opening += contextMenuList_Opening;
+            // 
+            // copyToolStripMenuItem
+            // 
+            copyToolStripMenuItem.Name = "copyToolStripMenuItem";
+            copyToolStripMenuItem.Size = new Size(180, 22);
+            copyToolStripMenuItem.Text = "Copy";
+            copyToolStripMenuItem.Click += copyToolStripMenuItem_Click;
+            // 
+            // pasteToolStripMenuItem
+            // 
+            pasteToolStripMenuItem.Name = "pasteToolStripMenuItem";
+            pasteToolStripMenuItem.Size = new Size(180, 22);
+            pasteToolStripMenuItem.Text = "Paste";
+            pasteToolStripMenuItem.Click += pasteToolStripMenuItem_Click;
+            // 
+            // toolStripMenuSeperator1
+            // 
+            toolStripMenuSeperator1.Name = "toolStripMenuSeperator1";
+            toolStripMenuSeperator1.Size = new Size(177, 6);
+            // 
+            // removeToolStripMenuItem
+            // 
+            removeToolStripMenuItem.Name = "removeToolStripMenuItem";
+            removeToolStripMenuItem.Size = new Size(180, 22);
+            removeToolStripMenuItem.Text = "Remove";
+            // 
+            // toolStripMenuSeparator2
+            // 
+            toolStripMenuSeparator2.Name = "toolStripMenuSeparator2";
+            toolStripMenuSeparator2.Size = new Size(177, 6);
+            // 
+            // viewToolStripMenuItem
+            // 
+            viewToolStripMenuItem.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            viewToolStripMenuItem.Name = "viewToolStripMenuItem";
+            viewToolStripMenuItem.Size = new Size(180, 22);
+            viewToolStripMenuItem.Text = "View...";
             // 
             // tabControlStats
             // 
@@ -2640,6 +2694,7 @@
             KeyUp += FormMain_KeyUp;
             toolStrip.ResumeLayout(false);
             toolStrip.PerformLayout();
+            contextMenuList.ResumeLayout(false);
             tabControlStats.ResumeLayout(false);
             tabPageId.ResumeLayout(false);
             tabPageId.PerformLayout();
@@ -2952,5 +3007,12 @@
         private TextBox textBoxRoutineOption;
         private Label label44;
         private WindowsSdk.Controls.GroupSeperator groupSeperator5;
+        private ContextMenuStrip contextMenuList;
+        private ToolStripMenuItem copyToolStripMenuItem;
+        private ToolStripMenuItem pasteToolStripMenuItem;
+        private ToolStripSeparator toolStripMenuSeperator1;
+        private ToolStripMenuItem removeToolStripMenuItem;
+        private ToolStripSeparator toolStripMenuSeparator2;
+        private ToolStripMenuItem viewToolStripMenuItem;
     }
 }

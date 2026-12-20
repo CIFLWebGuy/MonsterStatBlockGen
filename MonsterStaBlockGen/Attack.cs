@@ -32,5 +32,17 @@
             Damage = "";
             Crit = "";
         }
+
+        /// <summary>
+        /// Initalizes an instance of the <see cref="Attack" /> class by cloning the specifed object.
+        /// </summary>
+        /// <param name="clone">The object being cloned.</param>
+        public Attack(Attack clone)
+        {
+            AttackType = new string(clone.AttackType);
+            Weapon = new string(clone.Weapon);
+            Damage = new string(clone.Damage);
+            Crit = new string(clone.Crit);
+        }
     }
 }

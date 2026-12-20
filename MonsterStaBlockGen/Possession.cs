@@ -27,5 +27,16 @@
         {
             Name = "";
         }
+
+        /// <summary>
+        /// Initalizes an instance of the <see cref="Possession" /> class by cloning the specified object.
+        /// </summary>
+        /// <param name="clone">The object being cloned.</param>
+        public Possession(Possession clone)
+        {
+            Name = clone.Name;
+            CombatGear = clone.CombatGear;
+            MagicItem = clone.MagicItem;
+        }
     }
 }

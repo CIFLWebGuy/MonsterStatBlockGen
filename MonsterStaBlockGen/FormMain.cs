@@ -26,7 +26,14 @@ namespace MonsterStatBlockGen
         private List<string> energyTypes;
         private Dictionary<string, string> toolTips;
 
+        private Character? copiedCharacter;
+
         private const string WindowTitle = "Stat Block Generator";
+
+        /// <summary>
+        /// Defines the clipboard format used to store a character.
+        /// </summary>
+        private const string ClipboardFormatCharacter = "StatBlockGenCharacter";
 
         [DllImport("user32.dll", CharSet = CharSet.Auto)]
         public static extern IntPtr SendMessage(IntPtr hWnd, UInt32 Msg, IntPtr wParam, IntPtr lParam);
@@ -1645,7 +1652,7 @@ namespace MonsterStatBlockGen
             html = html.Replace("[AL]", activeCharacter.Alignment);
             html = html.Replace("[size]", activeCharacter.Size.ToString());
 
-            if(activeCharacter.CreatureSubtype != "")
+            if (activeCharacter.CreatureSubtype != "")
                 html = html.Replace("[type]", $"{activeCharacter.CreatureType.ToLower()} ({activeCharacter.CreatureSubtype.ToLower()})");
             else
                 html = html.Replace("[type]", activeCharacter.CreatureType.ToLower());
@@ -1707,7 +1714,7 @@ namespace MonsterStatBlockGen
 
             foreach (AbilityDefinition ability in character.AbilityDescriptions)
             {
-                html.Append($"<p><b>{HttpUtility.HtmlEncode(ability.Name)} ({ability.Type})</b> {HttpUtility.HtmlEncode(ability.Description)}</p>");
+                html.Append($"<p><b>{HttpUtility.HtmlEncode(ability.Name)} ({ability.Type})</b> {HttpUtility.HtmlEncode(ability.Description).Replace("\n", "<br />")}</p>");
             }
 
             return html.ToString();
@@ -1755,8 +1762,12 @@ namespace MonsterStatBlockGen
 
         private string GetAurasHtml(Character character)
         {
+            if (character.Auras.Count == 0)
+                return "";
+
             StringBuilder html = new StringBuilder();
             bool addComma = false;
+            html.Append("<b>Aura</b>&nbsp;");
 
             foreach (var item in character.Auras)
             {
@@ -1790,8 +1801,13 @@ namespace MonsterStatBlockGen
 
         private string GetLanguagesHtml(Character character)
         {
+            if (character.Languages.Count == 0)
+                return "";
+
             StringBuilder html = new StringBuilder();
             bool addComma = false;
+
+            html.Append("<b>Languages </b>");
 
             foreach (var item in character.Languages)
             {
@@ -2085,6 +2101,7 @@ namespace MonsterStatBlockGen
                     }
 
                     html.Append(HttpUtility.HtmlEncode(item));
+                    addComma = true;
                 }
 
                 html.Append("<br />");
@@ -2739,11 +2756,16 @@ namespace MonsterStatBlockGen
                 if (modPos == -1)
                     continue;
 
-                Skill item = new Skill();
-                item.Name = skill.Substring(0, modPos - 1);
-                item.Modifer = int.Parse(skill.Substring(modPos));
+                int mod;
 
-                skillList.Add(item);
+                if (int.TryParse(skill.Substring(modPos), out mod))
+                {
+                    Skill item = new Skill();
+                    item.Name = skill.Substring(0, modPos - 1);
+                    item.Modifer = mod;
+
+                    skillList.Add(item);
+                }
             }
 
             if (skillList.Count > 0)
@@ -2758,6 +2780,75 @@ namespace MonsterStatBlockGen
 
                 loading = false;
             }
+        }
+
+        private void CopyCharacter()
+        {
+            if (activeCharacter == null)
+                return;
+
+            Cursor = Cursors.WaitCursor;
+
+            try
+            {
+                copiedCharacter = new Character(activeCharacter);
+            }
+            catch (Exception ex)
+            {
+                TaskDialogPage page = new TaskDialogPage()
+                {
+                    Caption = "Copy Character",
+                    Buttons = [TaskDialogButton.Close],
+                    Heading = "Unable to copy character to the clipboard.",
+                    Text = ex.Message,
+                    Icon = TaskDialogIcon.Error,
+                };
+
+                TaskDialog.ShowDialog(page);
+            }
+            finally
+            {
+                Cursor = Cursors.Default;
+            }
+        }
+
+        private void PasteCharacter()
+        {
+            if(copiedCharacter == null)
+                return;
+
+            Character character = new Character(copiedCharacter);
+
+            string name = character.Name + " - Copy";
+            int index = 1;
+
+            while(characters.Where(c => c.Name == name).Any())
+            {
+                name = $"{character.Name} - Copy {index++}";
+            }
+
+            character.Name = name;
+            characters.Add(character);
+
+            ListViewItem item = new ListViewItem()
+            {
+                Text = character.Name,
+                Selected = true,
+                Tag = character
+            };
+
+            if(character.IsMonster)
+            {
+                item.Group = listViewCharacters.Groups[1];
+                item.ImageKey = "Monster";
+            }
+            else
+            {
+                item.Group = listViewCharacters.Groups[0];
+                item.ImageKey = "NPC";
+            }
+
+            listViewCharacters.Items.Add(item);
         }
 
         // ---------------- Event Handlers -------------------------------
@@ -3076,7 +3167,7 @@ namespace MonsterStatBlockGen
                 return;
 
             activeCharacter.Auras[e.RowIndex].Name = row.Cells[0].Value != null ? row.Cells[0].Value.ToString() : "";
-            activeCharacter.Auras[e.RowIndex].Description = row.Cells[1].Value != null ? row.Cells[1].ToString() : "";
+            activeCharacter.Auras[e.RowIndex].Description = row.Cells[1].Value != null ? row.Cells[1].Value.ToString() : "";
             activeCharacter.Auras[e.RowIndex].Magical = row.Cells[2].Value != null ? (bool)row.Cells[2].Value : false;
 
             isDirty = true;
@@ -4195,6 +4286,53 @@ namespace MonsterStatBlockGen
                 return;
 
             activeCharacter.Attacks[comboBoxAtkRoutine.SelectedIndex].Option = textBoxRoutineOption.Text;
+        }
+
+        private void listViewCharacters_DoubleClick(object sender, EventArgs e)
+        {
+            if (listViewCharacters.SelectedItems.Count == 0)
+                return;
+
+            GenerateStatBlock();
+        }
+
+        private void copyToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            CopyCharacter();
+        }
+
+        private void contextMenuList_Opening(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            if (activeCharacter == null)
+            {
+                copyToolStripMenuItem.Visible = false;
+                toolStripMenuSeperator1.Visible = false;
+                toolStripMenuSeparator2.Visible = false;
+                removeToolStripMenuItem.Visible = false;
+                viewToolStripMenuItem.Visible = false;
+            }
+            else
+            {
+                copyToolStripMenuItem.Visible = true;
+                toolStripMenuSeperator1.Visible = true;
+                toolStripMenuSeparator2.Visible = true;
+                removeToolStripMenuItem.Visible = true;
+                viewToolStripMenuItem.Visible = true;
+            }
+
+            if (copiedCharacter != null)
+            {
+                pasteToolStripMenuItem.Enabled = true;
+            }
+            else
+            {
+                pasteToolStripMenuItem.Enabled = false;
+            }
+        }
+
+        private void pasteToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            PasteCharacter();
         }
     }
 }

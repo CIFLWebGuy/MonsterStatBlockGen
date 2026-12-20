@@ -35,5 +35,21 @@ namespace MonsterStatBlockGen
             attacks = new List<Attack>();
             Option = "";
         }
+
+        /// <summary>
+        /// Initalizes an instance of the <see cref="AttackRoutine" /> class by cloning the specfied object.
+        /// </summary>
+        /// <param name="clone">The object being cloned.</param>
+        public AttackRoutine(AttackRoutine clone)
+        {
+            attacks = new List<Attack>();
+
+            foreach(Attack attack in clone.Attacks)
+            {
+                attacks.Add(new Attack(attack));
+            }
+
+            Option = clone.Option;
+        }
     }
 }

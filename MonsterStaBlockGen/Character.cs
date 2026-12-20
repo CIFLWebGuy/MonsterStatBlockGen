@@ -3,7 +3,7 @@
     /// <summary>
     /// Defines a character
     /// </summary>
-    internal class Character
+    internal class Character : IEquatable<Character>
     {
         private List<Quality> senses;
         private List<Aura> auras;
@@ -353,7 +353,7 @@
         }
 
         /// <summary>
-        /// Gets the lsit of feats.
+        /// Gets the list of feats.
         /// </summary>
         public List<Feat> Feats
         {
@@ -419,6 +419,12 @@
             skills = new List<Skill>();
             possessions = new List<Possession>();
             abilityDefinitions = new List<AbilityDefinition>();
+            Str = new AbilityScore();
+            Dex = new AbilityScore();
+            Con = new AbilityScore();
+            Int = new AbilityScore();
+            Wis = new AbilityScore();
+            Cha = new AbilityScore();
 
             Speed = "30 ft. (6 squares)";
             Name = "New Character";
@@ -437,17 +443,191 @@
             TouchAC = 10;
             FlatFootAC = 10;
             SpellLikeCasterLevel = 1;
-            Str = new AbilityScore();
-            Dex = new AbilityScore();
-            Con = new AbilityScore();
-            Int = new AbilityScore();
-            Wis = new AbilityScore();
-            Cha = new AbilityScore();
 
             for (int i = 0; i < 10; i++)
             {
                 spellbook.Add(i, new List<string>());
             }
+        }
+
+        /// <summary>
+        /// Initalizes a new instance of the <see cref="Character" /> class by cloning the specified object.
+        /// </summary>
+        /// <param name="clone">The character being cloned.</param>
+        public Character(Character clone)
+        {
+            senses = new List<Quality>();
+            auras = new List<Aura>();
+            languages = new List<Quality>();
+            acMods = new List<string>();
+            drList = new List<DRItem>();
+            damageQualities = new List<string>();
+            immunities = new List<Immunity>();
+            weaknesses = new List<string>();
+            attacks = new List<AttackRoutine>();
+            attackOptions = new List<string>();
+            specialActions = new List<string>();
+            spellLikeAbilities = new Dictionary<string, List<SpellLikeAbility>>();
+            spellcastingClasses = new List<SpellcastingClass>();
+            spellbook = new Dictionary<int, List<string>>();
+            specialQualities = new List<string>();
+            feats = new List<Feat>();
+            skills = new List<Skill>();
+            possessions = new List<Possession>();
+            abilityDefinitions = new List<AbilityDefinition>();
+
+            Name = clone.Name;
+            CR = clone.CR;
+            Race = clone.Race;
+            ClassLevel = clone.ClassLevel;
+            Alignment = clone.Alignment;
+            Size = clone.Size;
+            CreatureType = clone.CreatureType;
+            CreatureSubtype = clone.CreatureSubtype;
+            Init = clone.Init;
+            Listen = clone.Listen;
+            Spot = clone.Spot;
+            AC = clone.AC;
+            TouchAC = clone.TouchAC;
+            FlatFootAC = clone.FlatFootAC;
+            HP = clone.HP;
+            HD = clone.HD;
+            SR = clone.SR;
+            Fort = clone.Fort;
+            Ref = clone.Ref;
+            Will = clone.Will;
+            Speed = clone.Speed;
+            BaseAttack = clone.BaseAttack;
+            Grapple = clone.Grapple;
+            Space = clone.Space;
+            Reach = clone.Reach;
+            IsMonster = clone.IsMonster;
+            Str = clone.Str;
+            Dex = clone.Dex;
+            Con = clone.Con;
+            Int = clone.Int;
+            Wis = clone.Wis;
+            Cha = clone.Cha;
+            SpellLikeCasterLevel = clone.SpellLikeCasterLevel;
+
+            Str = new AbilityScore(clone.Str);
+            Dex = new AbilityScore(clone.Dex);
+            Con = new AbilityScore();
+            Int = new AbilityScore();
+            Wis = new AbilityScore();
+            Cha = new AbilityScore();
+
+            foreach (string action in specialActions)
+            {
+                clone.SpecialActions.Add(action);
+            }
+
+            foreach(Aura aura in clone.Auras)
+            {
+                auras.Add(new Aura(aura));
+            }
+
+            foreach(Quality language in clone.Languages)
+            {
+                languages.Add(new Quality(language));
+            }
+
+            foreach(string mod in clone.ACModifiers)
+            {
+                acMods.Add(mod);
+            }
+
+            foreach(DRItem item in clone.DamageResistance)
+            {
+                drList.Add(new DRItem(item));
+            }
+
+            foreach(string quality in clone.DamageQualities)
+            {
+                damageQualities.Add(quality);
+            }
+
+            foreach(Immunity immunity in clone.Immunities)
+            {
+                immunities.Add(new Immunity(immunity));
+            }
+
+            foreach(string weakness in clone.Weaknesses)
+            {
+                weaknesses.Add(weakness);
+            }
+
+            foreach(AttackRoutine routine in clone.Attacks)
+            {
+                attacks.Add(new AttackRoutine(routine));
+            }
+
+            foreach(string option in clone.AttackOptions)
+            {
+                attackOptions.Add(option);
+            }
+
+            foreach(string action in clone.SpecialActions)
+            {
+                specialActions.Add(action);
+            }
+
+            foreach(var item in clone.SpellLikeAbilities)
+            {
+                List<SpellLikeAbility> abilitiyList = new List<SpellLikeAbility>();
+
+                foreach(var ability in item.Value)
+                {
+                    abilitiyList.Add(new SpellLikeAbility(ability));
+                }
+
+                spellLikeAbilities.Add(item.Key, abilitiyList);
+            }
+
+            foreach(SpellcastingClass item in clone.SpellCastingClasses)
+            {
+                spellcastingClasses.Add(new SpellcastingClass(item));
+            }
+
+            foreach(var item in clone.Spellbook)
+            {
+                List<string> spells = [.. item.Value];
+                spellbook.Add(item.Key, spells);
+            }
+
+            foreach(string quality in clone.SpecialQualities)
+            {
+                specialQualities.Add(quality);
+            }
+
+            foreach(Feat feat in clone.Feats)
+            {
+                feats.Add(new Feat(feat));
+            }
+
+            foreach(Skill skill in clone.Skills)
+            {
+                skills.Add(new Skill(skill));
+            }
+
+            foreach(Possession item in clone.Possessions)
+            {
+                possessions.Add(new Possession(item));
+            }
+
+            foreach(AbilityDefinition item in clone.AbilityDescriptions)
+            {
+                abilityDefinitions.Add(new AbilityDefinition(item));
+            }
+        }
+
+        public bool Equals(Character? other)
+        {
+            if (other == null)
+                return false;
+
+            return Name == other.Name && ClassLevel == other.ClassLevel && CreatureType == other.CreatureType && Race == other.Race 
+                && Str.Value == other.Str.Value && Dex.Value == other.Dex.Value && Con.Value == other.Con.Value && Int.Value == other.Int.Value && Wis.Value == other.Wis.Value && Cha.Value == other.Cha.Value;
         }
     }
 }

@@ -23,5 +23,15 @@
             Name = "";
             Description = "";
         }
+
+        /// <summary>
+        /// Initalizes an instance of the <see cref="ClericDomain" /> class by cloning the specified object.
+        /// </summary>
+        /// <param name="clone">The object to clone.</param>
+        public ClericDomain(ClericDomain clone)
+        {
+            Name = clone.Name;
+            Description = clone.Description;
+        }
     }
 }

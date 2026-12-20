@@ -84,5 +84,26 @@
             }
         }
 
+        /// <summary>
+        /// Initalizes an instance of the <see cref="SpellcastingClass" /> by cloning the specified object.
+        /// </summary>
+        /// <param name="clone">The object being cloned.</param>
+        public SpellcastingClass(SpellcastingClass clone)
+        {
+            Name = clone.Name;
+            CasterLevel = clone.CasterLevel;
+            SpellPen = clone.SpellPen;
+            SpellFail = clone.SpellFail;
+            PreparesSpells = clone.PreparesSpells;
+            HasDomians = clone.HasDomians;
+            Deity = clone.Deity;
+            domains = [new ClericDomain(clone.Domains[0]), new ClericDomain(clone.Domains[1])];
+            levels = new SpellLevel[10];
+
+            for(int i = 0; i < 10; i++)
+            {
+                levels[i] = new SpellLevel(clone.SpellLevels[i]);
+            }
+        }
     }
 }

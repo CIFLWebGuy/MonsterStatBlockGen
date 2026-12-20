@@ -41,5 +41,18 @@
             CasterLevel = "";
             DomainSpell = false;
         }
+
+        /// <summary>
+        /// Initalizes an instance of the <see cref="SpellSlot"/ > class by cloning the specified object.
+        /// </summary>
+        /// <param name="clone">The object being cloned.</param>
+        public SpellSlot(SpellSlot clone)
+        {
+            SpellName = clone.SpellName;
+            Attack= clone.Attack;
+            DC = clone.DC;
+            CasterLevel= clone.CasterLevel;
+            DomainSpell= clone.DomainSpell;
+        }
     }
 }

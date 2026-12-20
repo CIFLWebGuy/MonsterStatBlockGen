@@ -23,5 +23,15 @@
             ImmunityType = "";
             Quality = "";
         }
+
+        /// <summary>
+        /// Initalizes an instance of the <see cref="Immunity" /> class by cloning the specifed object.
+        /// </summary>
+        /// <param name="clone">The object to clone.</param>
+        public Immunity(Immunity clone)
+        {
+            ImmunityType = clone.ImmunityType;
+            Quality= clone.Quality;
+        }
     }
 }

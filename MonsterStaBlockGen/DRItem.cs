@@ -23,5 +23,15 @@
             DamageType = "";
             Amount = 0;
         }
+
+        /// <summary>
+        /// Initalizes an instance of the <see cref="DRItem" /> class by cloning the specifed object.
+        /// </summary>
+        /// <param name="clone">The object being cloned.</param>
+        public DRItem(DRItem clone)
+        {
+            DamageType = clone.DamageType;
+            Amount = clone.Amount;
+        }
     }
 }

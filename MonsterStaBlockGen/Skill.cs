@@ -22,5 +22,15 @@
         {
             Name = "";
         }
+
+        /// <summary>
+        /// Intializes an instance of the <see cref="Skill" /> class by cloning the specified object.
+        /// </summary>
+        /// <param name="clone">The object being cloned.</param>
+        public Skill(Skill clone)
+        {
+            Name = clone.Name;
+            Modifer = clone.Modifer;
+        }
     }
 }

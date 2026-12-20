@@ -39,6 +39,20 @@
             Attack = "";
             DC = "";
             CasterLevel = "";
+            Description = "";
+        }
+
+        /// <summary>
+        /// Initalizes an instance of the <see cref="SpellLikeAbility" /> class by cloning the specified object.
+        /// </summary>
+        /// <param name="clone">The object to clone.</param>
+        public SpellLikeAbility(SpellLikeAbility clone)
+        {
+            Name = clone.Name;
+            Attack = clone.Attack;
+            DC = clone.DC;
+            CasterLevel= clone.CasterLevel;
+            Description = clone.Description;
         }
     }
 }
