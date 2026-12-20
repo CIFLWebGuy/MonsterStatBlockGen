@@ -2787,29 +2787,7 @@ namespace MonsterStatBlockGen
             if (activeCharacter == null)
                 return;
 
-            Cursor = Cursors.WaitCursor;
-
-            try
-            {
-                copiedCharacter = new Character(activeCharacter);
-            }
-            catch (Exception ex)
-            {
-                TaskDialogPage page = new TaskDialogPage()
-                {
-                    Caption = "Copy Character",
-                    Buttons = [TaskDialogButton.Close],
-                    Heading = "Unable to copy character to the clipboard.",
-                    Text = ex.Message,
-                    Icon = TaskDialogIcon.Error,
-                };
-
-                TaskDialog.ShowDialog(page);
-            }
-            finally
-            {
-                Cursor = Cursors.Default;
-            }
+                copiedCharacter = activeCharacter;
         }
 
         private void PasteCharacter()
